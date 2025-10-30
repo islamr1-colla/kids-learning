@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kids Learning Fun – ABC, Shapes & Animals</title>
+<style>
+  body {font-family:Comic Sans MS, Arial; margin:0; background:#f0faff; text-align:center;}
+  header {background:#ff8c00; color:white; padding:20px; font-size:2em;}
+  nav {margin:15px 0;}
+  nav button {
+    margin:5px; padding:12px 25px; font-size:1.2em; cursor:pointer;
+    background:#4a90e2; color:white; border:none; border-radius:8px;
+  }
+  section {display:none; padding:20px;}
+  section.active {display:block;}
+  .card {margin:15px auto; max-width:320px;}
+  .card img {width:100%; border-radius:10px;}
+  .caption {font-size:1.6em; margin-top:8px;}
+  .sound-btn {
+    background:#ff4d4d; padding:8px 18px; border-radius:10px;
+    color:white; border:none; font-size:1em; cursor:pointer; margin-top:5px;
+  }
+  footer {margin:25px; color:#777;}
+</style>
+</head>
+
+<body>
+
+<header>Learning Fun! 🎉</header>
+
+<!-- Live Hosted Link -->
+<p style="font-size:1.2em;">
+🌐 <a href="#" id="liveLink" style="color:#d1004a;font-weight:bold;">
+Live Version (Upload this file to host)
+</a>
+</p>
+
+<nav>
+  <button onclick="showSection('letters')">Letters 🅰️</button>
+  <button onclick="showSection('shapes')">Shapes 🔷</button>
+  <button onclick="showSection('animals')">Animals 🐾</button>
+</nav>
+
+<!-- ABC SECTION -->
+<section id="letters">
+  <h2>Learn Letters 📚</h2>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?fit=crop&w=400&q=80">
+    <div class="caption">A is for Apple 🍎</div>
+    <button class="sound-btn" onclick="play('A')">🔊 Play Sound</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1502810190503-830027c1fd38?fit=crop&w=400&q=80">
+    <div class="caption">B is for Ball ⚽</div>
+    <button class="sound-btn" onclick="play('B')">🔊 Play Sound</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?fit=crop&w=400&q=80">
+    <div class="caption">C is for Cat 🐱</div>
+    <button class="sound-btn" onclick="play('C')">🔊 Play Sound</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1583512603805-3cc6b41f7aa2?fit=crop&w=400&q=80">
+    <div class="caption">D is for Dog 🐶</div>
+    <button class="sound-btn" onclick="play('D')">🔊 Play Sound</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?fit=crop&w=400&q=80">
+    <div class="caption">E is for Elephant 🐘</div>
+    <button class="sound-btn" onclick="play('E')">🔊 Play Sound</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?fit=crop&w=400&q=80">
+    <div class="caption">F is for Fish 🐟</div>
+    <button class="sound-btn" onclick="play('F')">🔊 Play Sound</button>
+  </div>
+</section>
+
+<!-- SHAPES SECTION -->
+<section id="shapes">
+  <h2>Learn Shapes 🔺🔵</h2>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/350x200/ffffff/000?text=Circle">
+    <div class="caption">Circle</div>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/350x200/ffffff/000?text=Square">
+    <div class="caption">Square</div>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/350x200/ffffff/000?text=Triangle">
+    <div class="caption">Triangle</div>
+  </div>
+</section>
+
+<!-- ANIMALS SECTION -->
+<section id="animals">
+  <h2>Animals 🐾</h2>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16?fit=crop&w=400&q=80">
+    <div class="caption">Lion 🦁</div>
+    <button class="sound-btn" onclick="playAnimal('lion')">🔊 Roar</button>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?fit=crop&w=400&q=80">
+    <div class="caption">Giraffe 🦒</div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1508675801644-9057e8d8052b?fit=crop&w=400&q=80">
+    <div class="caption">Rabbit 🐰</div>
+  </div>
+
+</section>
+
+<footer>© 2025 Learning Fun | Works Online & Offline</footer>
+
+<!-- Script -->
+<script>
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+showSection('letters');
+
+function play(letter){
+  let audio = new SpeechSynthesisUtterance(letter + " is for");
+  speechSynthesis.speak(audio);
+}
